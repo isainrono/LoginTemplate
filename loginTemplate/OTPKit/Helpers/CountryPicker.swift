@@ -43,7 +43,7 @@ struct CountryCodePicker: View {
         /// But you can update this to your locale based!
         //let localeIdentifier = locale.region?.identifier
         
-        if let selectedCountry = self.countries.first(where: { $0.code == "US" }) {
+        if let selectedCountry = self.countries.first(where: { $0.code == "ES" }) {
             selection = selectedCountry
         }
     }

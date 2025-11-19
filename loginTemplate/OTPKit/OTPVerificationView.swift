@@ -100,6 +100,7 @@ struct OTPVerificationView: View {
                 isOTPSent = true
                 isFocused = true
             } catch {
+                print("aqui esta el error\(error)")
                 alertMessage = error.localizedDescription
                 showAlert = true
             }

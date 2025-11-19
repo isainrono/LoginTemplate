@@ -14,6 +14,8 @@ struct IconTextField: View {
     var isPassword: Bool = false
     @Binding var value: String
     
+    @FocusState private var isFocused: Bool // Foco para el teclado
+    
     var body: some View {
         HStack(spacing: 10){
             Image(systemName: symbol)
@@ -23,15 +25,23 @@ struct IconTextField: View {
             Group{
                 if isPassword {
                     SecureField(hint, text: $value)
+                        .focused($isFocused)
                 } else {
                     TextField(hint, text: $value)
+                        .focused($isFocused)
                 }
             }
+            
         }
         .padding(.horizontal, 15)
         .padding(.vertical, 12)
         .background(.ultraThinMaterial)
         .clipShape(.capsule)
+        .onTapGesture {
+            isFocused = true
+        }
         
     }
+    
+
 }

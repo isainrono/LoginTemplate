@@ -126,8 +126,10 @@ class AuthenticationViewModel: ObservableObject {
 				case .success(let user):
 					self.currentUser = user
 					continuation.resume()
+                    print("Apple Sign In Successful\(user)")
 				case .failure(let error):
 					continuation.resume(throwing: error)
+                    print("erron en login con apple \(error)")
 				}
 			}
 		}

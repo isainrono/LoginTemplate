@@ -23,6 +23,7 @@ extension View {
         title: String,
         message: String,
         buttonTitle: String,
+        iconColor: Color = .black,
         buttonAction: @escaping () async -> Void
     
     ) -> some View {
@@ -31,6 +32,7 @@ extension View {
                 VStack(spacing: 15) {
                     Image(systemName: prominentSymbol)
                         .font(.system(size: 100))
+                        .foregroundColor(iconColor)
                     VStack(alignment: .center, spacing: 6){
                         Text(title)
                             .lineLimit(1)
@@ -60,7 +62,7 @@ extension View {
     @ViewBuilder
     func customAlert(_modal : Binding<AlertModal>) -> some View {
         self
-            .sheetAlert(isPresented: _modal.show, prominentSymbol: _modal.wrappedValue.icon, title: _modal.wrappedValue.title, message: _modal.wrappedValue.message, buttonTitle: "Done"){
+            .sheetAlert(isPresented: _modal.show, prominentSymbol: _modal.wrappedValue.icon, title: _modal.wrappedValue.title, message: _modal.wrappedValue.message, buttonTitle: "Done", iconColor: _modal.wrappedValue.iconColor){
                 if let action = _modal.wrappedValue.action {
                     action()
                 } else {
@@ -75,6 +77,7 @@ struct AlertModal {
     var icon:String = "exclamationmark.triangle.fill"
     var title:String = "Someting went wrong!!"
     var message:String
+    var iconColor:Color = .black
     var show:Bool = false
     var action: (() -> ())? = nil
 }

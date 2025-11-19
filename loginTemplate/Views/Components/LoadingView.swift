@@ -31,3 +31,11 @@ struct LoadingView: View {
 		.transition(.opacity)
 	}
 }
+
+struct LoadingView_Previews: PreviewProvider {
+    static var previews: some View {
+        LoadingView()
+            .previewDisplayName("Loading Overlay")
+            .background(Color.black) // 👀 Para ver el contraste en el preview
+    }
+}
